@@ -1,0 +1,1 @@
+export { MatchmakingPage } from './MatchmakingPage'

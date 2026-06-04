@@ -1,0 +1,68 @@
+export const CHART_COLORS = {
+  cyan: '#00f0ff',
+  green: '#34d399',
+  purple: '#a855f7',
+  pink: '#f472b6',
+  void700: '#141828',
+  void600: '#1e2238',
+  void500: '#2f3454',
+}
+
+export const dashboardStats = {
+  winRate: {
+    label: 'Win Rate',
+    value: 68,
+    suffix: '%',
+    change: '+4% vs last month',
+    accent: 'text-neon-green',
+    color: CHART_COLORS.green,
+  },
+  matchesPlayed: {
+    label: 'Matches Played',
+    value: 124,
+    change: '12 this week',
+    accent: 'text-neon-cyan',
+    color: CHART_COLORS.cyan,
+    trend: [
+      { week: 'W1', matches: 18 },
+      { week: 'W2', matches: 22 },
+      { week: 'W3', matches: 15 },
+      { week: 'W4', matches: 28 },
+      { week: 'W5', matches: 24 },
+      { week: 'W6', matches: 17 },
+    ],
+  },
+  codingStreak: {
+    label: 'Coding Streak',
+    value: 5,
+    suffix: ' days',
+    change: 'Personal best: 9',
+    accent: 'text-neon-pink',
+    color: CHART_COLORS.pink,
+    activity: [
+      { day: 'Mo', active: 1 },
+      { day: 'Tu', active: 1 },
+      { day: 'We', active: 0 },
+      { day: 'Th', active: 1 },
+      { day: 'Fr', active: 1 },
+      { day: 'Sa', active: 1 },
+      { day: 'Su', active: 1 },
+    ],
+  },
+  leaderboardRank: {
+    label: 'Leaderboard Rank',
+    value: 128,
+    prefix: '#',
+    change: 'Top 5% globally',
+    accent: 'text-neon-purple',
+    color: CHART_COLORS.purple,
+    history: [
+      { week: 'W1', rank: 156 },
+      { week: 'W2', rank: 148 },
+      { week: 'W3', rank: 142 },
+      { week: 'W4', rank: 135 },
+      { week: 'W5', rank: 131 },
+      { week: 'W6', rank: 128 },
+    ],
+  },
+}

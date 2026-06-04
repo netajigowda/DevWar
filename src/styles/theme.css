@@ -1,0 +1,134 @@
+@theme {
+  /* ── Breakpoints (responsive design system) ── */
+  --breakpoint-xs: 30rem;
+  --breakpoint-sm: 40rem;
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: 64rem;
+  --breakpoint-xl: 80rem;
+  --breakpoint-2xl: 96rem;
+
+  /* ── Void palette (dark base) ── */
+  --color-void-50: #e8e9f0;
+  --color-void-100: #c4c6d4;
+  --color-void-200: #9a9db3;
+  --color-void-300: #6e7290;
+  --color-void-400: #4a4f6e;
+  --color-void-500: #2f3454;
+  --color-void-600: #1e2238;
+  --color-void-700: #141828;
+  --color-void-800: #0c0f1a;
+  --color-void-900: #070910;
+  --color-void-950: #030408;
+
+  /* ── Neon accents ── */
+  --color-neon-cyan: #00f0ff;
+  --color-neon-cyan-dim: #00b8c4;
+  --color-neon-purple: #a855f7;
+  --color-neon-purple-dim: #7c3aed;
+  --color-neon-pink: #f472b6;
+  --color-neon-green: #34d399;
+
+  /* ── Semantic tokens ── */
+  --color-surface: var(--color-void-900);
+  --color-surface-raised: var(--color-void-800);
+  --color-surface-overlay: var(--color-void-700);
+  --color-border: color-mix(in srgb, var(--color-neon-cyan) 18%, var(--color-void-600));
+  --color-border-subtle: color-mix(in srgb, var(--color-void-400) 40%, transparent);
+  --color-text-primary: var(--color-void-50);
+  --color-text-secondary: var(--color-void-200);
+  --color-text-muted: var(--color-void-400);
+  --color-accent: var(--color-neon-cyan);
+  --color-accent-secondary: var(--color-neon-purple);
+
+  /* ── Typography ── */
+  --font-display: 'Orbitron', ui-sans-serif, system-ui, sans-serif;
+  --font-body: 'Rajdhani', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+  --text-3xl: 1.875rem;
+  --text-4xl: 2.25rem;
+  --text-5xl: 3rem;
+  --text-6xl: 3.75rem;
+
+  /* ── Spacing scale ── */
+  --spacing-section: clamp(3rem, 6vw, 6rem);
+  --spacing-container: clamp(1rem, 4vw, 2rem);
+  --spacing-gutter: clamp(0.75rem, 2vw, 1.5rem);
+  --spacing-stack-sm: 0.5rem;
+  --spacing-stack-md: 1rem;
+  --spacing-stack-lg: 1.5rem;
+  --spacing-stack-xl: 2.5rem;
+
+  /* ── Z-index scale ── */
+  --z-base: 0;
+  --z-dropdown: 10;
+  --z-sticky: 40;
+  --z-overlay: 50;
+  --z-modal: 60;
+  --z-toast: 70;
+
+  /* ── Radius ── */
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --radius-2xl: 1.5rem;
+
+  /* ── Shadows & glow ── */
+  --shadow-glow-cyan: 0 0 20px color-mix(in srgb, var(--color-neon-cyan) 40%, transparent);
+  --shadow-glow-purple: 0 0 24px color-mix(in srgb, var(--color-neon-purple) 35%, transparent);
+  --shadow-card: 0 4px 24px rgba(0, 0, 0, 0.5);
+
+  /* ── Animations ── */
+  --animate-pulse-glow: pulse-glow 2.5s ease-in-out infinite;
+  --animate-scan: scan-line 4s linear infinite;
+  --animate-fade-in: fade-in 0.5s ease-out forwards;
+  --animate-slide-up: slide-up 0.6s ease-out forwards;
+
+  @keyframes pulse-glow {
+    0%,
+    100% {
+      opacity: 1;
+      filter: drop-shadow(0 0 8px color-mix(in srgb, var(--color-neon-cyan) 60%, transparent));
+    }
+    50% {
+      opacity: 0.85;
+      filter: drop-shadow(0 0 16px color-mix(in srgb, var(--color-neon-cyan) 80%, transparent));
+    }
+  }
+
+  @keyframes scan-line {
+    0% {
+      transform: translateY(-100%);
+    }
+    100% {
+      transform: translateY(100vh);
+    }
+  }
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes slide-up {
+    from {
+      opacity: 0;
+      transform: translateY(1rem);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
