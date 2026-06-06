@@ -1,0 +1,58 @@
+services:
+  # ─── Frontend (React + Vite) ───────────────────────────────────────────────
+  - type: static_site
+    name: devbattle-frontend
+    rootDir: .
+    buildCommand: npm install && npm run build
+    staticPublishPath: dist
+    envVars:
+      - key: VITE_SUPABASE_URL
+        sync: false                        # You will enter this in Render dashboard
+      - key: VITE_SUPABASE_ANON_KEY
+        sync: false
+      - key: VITE_API_BASE_URL
+        sync: false                        # Your API server URL (from Render after deploy)
+      - key: VITE_SOCKET_URL
+        sync: false                        # Your Socket server URL (from Render after deploy)
+
+  # ─── API Server (Express) ─────────────────────────────────────────────────
+  - type: web
+    name: devbattle-api
+    rootDir: server/api
+    runtime: node
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 4000
+      - key: JWT_SECRET
+        sync: false                        # Make up any long random password
+      - key: JWT_EXPIRES_IN
+        value: 1h
+      - key: CORS_ORIGINS
+        sync: false                        # Your frontend URL (from Render after deploy)
+      - key: JUDGE0_API_URL
+        value: https://judge0-ce.p.rapidapi.com
+      - key: JUDGE0_API_KEY
+        sync: false                        # From RapidAPI
+      - key: JUDGE0_API_HOST
+        value: judge0-ce.p.rapidapi.com
+      - key: OPENAI_API_KEY
+        sync: false                        # From OpenAI
+
+  # ─── Socket Server (Socket.IO) ────────────────────────────────────────────
+  - type: web
+    name: devbattle-socket
+    rootDir: server/socket
+    runtime: node
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: SOCKET_PORT
+        value: 3001
+      - key: CLIENT_URL
+        sync: false                        # Your frontend URL (from Render after deploy)
